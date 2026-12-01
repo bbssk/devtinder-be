@@ -15,7 +15,18 @@ const { connectDB } = require("./middlewares/config/database")
 const cookieParser = require('cookie-parser')
 const jwt = require('jsonwebtoken')
 
-app.use(cors())
+// CORS (Cross-Origin Resource Sharing) middleware.
+// The frontend (Vite, port 5173) and this API (port 3000) are different origins,
+// so browsers block the frontend's requests unless the server explicitly allows them.
+app.use(cors({
+    // Only this origin may call the API. Must be an exact origin (not "*")
+    // when credentials are enabled. Change/add origins here for deployment.
+    origin: "http://localhost:5173",
+    // Sends "Access-Control-Allow-Credentials: true" so the browser accepts and
+    // sends cookies (e.g. the JWT auth cookie). The frontend must also set
+    // `withCredentials: true` in its axios requests for cookies to be included.
+    credentials: true
+}))
 //middlw ware to convert data degfault it cant collect body
 app.use(express.json())
 //middlw ware to parse cookies
