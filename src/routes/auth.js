@@ -56,7 +56,7 @@ authRouter.post("/login", async (req, res) => {
             res.cookie("token", token)
             //cookie can also be expired
             //res.cookie("token", token, { maxAge: 5000 }) //cookie expires after 5 seconds (maxAge is in milliseconds)
-            res.send("Login sucess")
+            res.send(user)
         } else {
             //dont say in error password is wrong
             throw new Error("Invalid Credentials")
