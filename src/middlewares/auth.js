@@ -8,7 +8,7 @@ const userAuth = async (req, res, next) => {
         const { token } = req.cookies
         if (!token) {
             //throw new Error("invalid token")
-            res.status(401).send("ERROR:" + "invalid token")
+            return res.status(401).send("ERROR:" + "please login")
         }
 
         //validate the token
