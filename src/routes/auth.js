@@ -4,11 +4,11 @@
 // POST  /logout
 
 
-const express= require('express')
+const express = require('express')
 const bcrypt = require('bcrypt')
 const { User } = require("../models/user")
 const { validateSignUpData } = require("../utils/validation")
-const authRouter= express.Router()
+const authRouter = express.Router()
 
 authRouter.post("/signup", async (req, res) => {
 
@@ -24,9 +24,13 @@ authRouter.post("/signup", async (req, res) => {
             ...req.body,
             password: passwordHash
         })
-        const result = await user.save()
+        const savedUser = await user.save();
+        const token = await savedUser.getJWT();
+        res.cookie("token", token, {
+            expires: new Date(Date.now() + 8 * 3600000)
+        })
         console.log(result)
-        res.status(201).send("user added successfully")
+        res.json({ message: "user added successfully", data: savedUser })
     } catch (error) {
         res.status(400).send("error: " + error.message)
     }
@@ -72,7 +76,7 @@ authRouter.post("/login", async (req, res) => {
 authRouter.post("/logout", async (req, res) => {
 
     try {
-        res.cookie("token", null,{
+        res.cookie("token", null, {
             expires: new Date(Date.now())
         })
         res.status(200).send("logout suucess")
@@ -83,4 +87,4 @@ authRouter.post("/logout", async (req, res) => {
 })
 
 
-module.exports= authRouter
+module.exports = authRouter
