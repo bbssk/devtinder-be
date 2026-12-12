@@ -29,7 +29,7 @@ authRouter.post("/signup", async (req, res) => {
         res.cookie("token", token, {
             expires: new Date(Date.now() + 8 * 3600000)
         })
-        console.log(result)
+        console.log(savedUser)
         res.json({ message: "user added successfully", data: savedUser })
     } catch (error) {
         res.status(400).send("error: " + error.message)
