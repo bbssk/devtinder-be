@@ -44,8 +44,8 @@ const createSendEmailCommand = (toAddress, fromAddress, subject, htmlBody, textB
 // Example: run("to@example.com", "from@example.com", "Subject", "<h1>Hello</h1>", "Hello")
 const run = async (toAddress, fromAddress, subject, htmlBody, textBody) => {
   const sendEmailCommand = createSendEmailCommand(
-    "bbsskrishna@gmail.com",
-    "bhargav@bbssk.in",
+    toAddress,
+    fromAddress,
     subject,
     htmlBody,
     textBody
