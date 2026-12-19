@@ -3,7 +3,7 @@ const { SESClient } = require("@aws-sdk/client-ses");
 
 
 //set aws region
-const REGION= "us-east-1";
+const REGION= "ap-southeast-2"; // Asia Pacific (Sydney)
 
 //create SES ervice obkect
 const sesClient= new SESClient({
