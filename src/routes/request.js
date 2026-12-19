@@ -61,7 +61,16 @@ requestRouter.post("/request/send/:status/:toUserId", userAuth, async (req, res)
             status
         })
         const data = await connectionRequest.save()
-        const emailRes = await sendEmail.run()
+        // run(toAddress, fromAddress, subject, htmlBody, textBody)
+        // subject and both bodies are required by SES (they were undefined before)
+        // note: sendEmail.js currently ignores toAddress/fromAddress and uses its hardcoded test addresses
+        const emailRes = await sendEmail.run(
+            toUser.emailId,
+            "bhargav@bbssk.in",
+            req.user.firstName + " is " + status + " in " + toUser.firstName,
+            "<h2>" + req.user.firstName + " is " + status + " in " + toUser.firstName + "</h2>",
+            req.user.firstName + " is " + status + " in " + toUser.firstName
+        )
         console.log(emailRes)
         res.json({
             message: req.user.firstName + "is" + status + " in " + toUser.firstName,

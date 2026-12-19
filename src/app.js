@@ -2,6 +2,10 @@
 
 console.log("new proj in app.js");
 
+// load variables from the .env file into process.env (AWS keys for SES)
+// must run before any file that reads process.env, such as sesClient.js
+require("dotenv").config()
+
 const express = require("express")
 const cors = require("cors")
 
