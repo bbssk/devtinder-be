@@ -39,3 +39,12 @@
 # │ │ │ │ │ │
 # * * * * * *
 ```
+
+```diff
+- IMPORTANT (performance): the cron job sends emails one by one in a loop (src/utils/cronjob.js).
+- With many users this is slow, and one slow run can still be going when the next one starts.
+- For better performance we may need a queue like BullMQ (bull, uses Redis) or bulk email sending:
+-   - BullMQ: the cron only adds one job per email to a queue, separate workers send them in the
+-     background with retries and a rate limit (SES has a sending rate limit per second)
+-   - SES bulk sending: send many emails in one API call (SES v2 SendBulkEmail) instead of one call per user
+```
