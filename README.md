@@ -21,6 +21,12 @@
 - verify your doman name
 - verify an email address
 - instal aws sdk v3(in tutorial)
+- setup sesclinet
+- access credentials should be created in IAM under securitycredentials tab
+- aa crdentila sto env file
+- wrte code for sescinet
+- wrote code  for sending email
+- make email dynamci please
 
 
 
