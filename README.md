@@ -14,4 +14,13 @@
 - copy code from dist(build files) to /var/www/html using scp -r dist/* /var/www/html if permission denies add sudo at start (-r means recursively)
 - enable port 80 of your instance and test with http from public IP addrress
 
+# sending emails thorugh SES
+- create IAM user
+- give access to amazon ses full access
+- amazon ses: create an identity
+- verify your doman name
+- verify an email address
+- instal aws sdk v3(in tutorial)
+
+
 
