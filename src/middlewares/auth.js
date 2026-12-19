@@ -12,7 +12,7 @@ const userAuth = async (req, res, next) => {
         }
 
         //validate the token
-        const decodedObj = await jwt.verify(token, "DEV@Tinder$790")
+        const decodedObj = await jwt.verify(token, process.env.JWT_SECRET)
 
         //find the user
         const { _id } = decodedObj;

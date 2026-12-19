@@ -54,10 +54,11 @@ app.use("/", userRouter)
 
 connectDB().then(() => {
     console.log("connection established")
-    //listen in port 3000
-    app.listen(3000, () =>
-        console.log("success on port 3000"),
-        console.log("http://localhost:3000/")
+    //listen on the port from .env (PORT), fall back to 3000
+    const PORT = process.env.PORT || 3000
+    app.listen(PORT, () =>
+        console.log("success on port " + PORT),
+        console.log("http://localhost:" + PORT + "/")
     )
 }).catch((err) => {
     console.error("connection failed", err.message)

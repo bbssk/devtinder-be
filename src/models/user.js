@@ -79,7 +79,7 @@ userSchema.methods.getJWT = async function () {
     const token = await jwt.sign({
         _id: user._id //payload: data inside the token (readable, so no sensitive data)
     },
-        "DEV@Tinder$790", //secret: used to sign the token, move to .env later
+        process.env.JWT_SECRET, //secret: used to sign the token, read from .env
         //{expiresIn: "1h"}
     )
     return token;
