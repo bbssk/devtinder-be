@@ -28,5 +28,14 @@
 - wrote code  for sending email
 - make email dynamci please
 
-
-
+# Cron jobs (node-cron)
+```
+# ┌────────────── second (optional)
+# │ ┌──────────── minute
+# │ │ ┌────────── hour
+# │ │ │ ┌──────── day of month
+# │ │ │ │ ┌────── month
+# │ │ │ │ │ ┌──── day of week
+# │ │ │ │ │ │
+# * * * * * *
+```
