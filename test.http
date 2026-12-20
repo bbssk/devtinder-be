@@ -163,6 +163,31 @@ GET {{baseUrl}}/user/connections
 # page and limit are query params, read in the route with req.query
 GET {{baseUrl}}/feed?page=2&limit=3
 
+### Create payment order  (POST /payment/create)
+# Needs the login cookie, so send "login" first.
+# Creates a Razorpay order and saves it in the payments collection.
+# NOTE: the route currently hardcodes amount 5000 (Rs 50), "silver" and empty names, so it ignores this body.
+# The body is the payload the route is meant to receive once it reads req.body.
+POST {{baseUrl}}/payment/create
+Content-Type: application/json
+
+{
+    "membershipType": "silver",
+    "firstName": "elonn",
+    "lastName": "musk"
+}
+
+### Create payment order - gold  (POST /payment/create)
+# Same as above for the gold membership.
+POST {{baseUrl}}/payment/create
+Content-Type: application/json
+
+{
+    "membershipType": "gold",
+    "firstName": "elonn",
+    "lastName": "musk"
+}
+
 ### Logout  (POST /logout)
 POST {{baseUrl}}/logout
 
