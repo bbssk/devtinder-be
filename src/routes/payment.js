@@ -3,6 +3,7 @@
 const express = require("express");
 const { userAuth } = require("../middlewares/auth");
 const razorpayIntance = require("../utils/razorpay")
+const Payment = require("../models/payment")
 
 const paymentRouter = express.Router();
 
@@ -20,9 +21,18 @@ paymentRouter.post("/payment/create", userAuth, async (req, res) => {
             }
         })
         //save in db
-            
+        const payment = new Payment({
+            userId: req.user._id,
+            orderId: order.id,
+            status: order.status,
+            amount: order.amount,
+            currency: order.currency,
+            receipt: order.receipt,
+            notes: order.notes
+        })
+        const savedPayment = await payment.save()
         //return order
-        res.json({order})
+        res.json({ ...savedPayment })
 
     } catch (error) {
         return res.status(500).json({ msg: error.message })
