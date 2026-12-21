@@ -188,6 +188,11 @@ Content-Type: application/json
     "lastName": "musk"
 }
 
+### Verify premium  (POST /premium/verify)
+# Needs the login cookie, so send "login" first.
+# Returns { "isPremium": true } once the razorpay webhook marked the user as premium, else false.
+POST {{baseUrl}}/premium/verify
+
 ### Logout  (POST /logout)
 POST {{baseUrl}}/logout
 
