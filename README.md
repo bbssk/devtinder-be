@@ -49,3 +49,8 @@
 -     bee-queue is simple and lightweight, bull has more features (delayed jobs, priorities, repeat jobs)
 -   - SES bulk sending: send many emails in one API call (SES v2 SendBulkEmail) instead of one call per user
 ```
+
+# webhooks
+- setup razorpAY WEBHOOK ON YOUR LIVE API
+- live test for event webhhoo cant be done and only be called through groq api testing
+

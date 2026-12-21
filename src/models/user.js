@@ -61,6 +61,15 @@ const userSchema = new mongoose.Schema({
     },
     skills: {
         type: [String],
+    },
+    //set to true by the razorpay webhook after a successful payment
+    isPremium: {
+        type: Boolean,
+        default: false
+    },
+    //"silver" or "gold"
+    membershipType: {
+        type: String
     }
 },
     {

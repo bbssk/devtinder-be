@@ -33,7 +33,12 @@ app.use(cors({
     credentials: true
 }))
 //middlw ware to convert data degfault it cant collect body
-app.use(express.json())
+//verify keeps the raw body in req.rawBody, razorpay webhook signature is calculated on the raw body
+app.use(express.json({
+    verify: (req, res, buf) => {
+        req.rawBody = buf.toString()
+    }
+}))
 //middlw ware to parse cookies
 app.use(cookieParser())
 
