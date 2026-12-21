@@ -34,7 +34,8 @@ paymentRouter.post("/payment/create", userAuth, async (req, res) => {
         })
         const savedPayment = await payment.save()
         //return order
-        res.json({ ...savedPayment.toJSON() })
+        //keyId = public razorpay key, the frontend needs it to open the checkout
+        res.json({ ...savedPayment.toJSON(), keyId: process.env.RAZORPAY_KEY_ID })
 
     } catch (error) {
         return res.status(500).json({ msg: error.message })
