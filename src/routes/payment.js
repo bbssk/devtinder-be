@@ -3,21 +3,23 @@
 const express = require("express");
 const { userAuth } = require("../middlewares/auth");
 const razorpayIntance = require("../utils/razorpay")
-const Payment = require("../models/payment")
+const Payment = require("../models/payment");
+const { membershipAmount } = require("../utils/constants");
 
 const paymentRouter = express.Router();
 
 paymentRouter.post("/payment/create", userAuth, async (req, res) => {
     try {
-
+        const { membershipType } = req.body;
+        const { firstName, lastName } = req.user;
         const order = await razorpayIntance.orders.create({
-            amount: 5000, //if currency is in INR, amount is paise
+            amount: membershipAmount[membershipType] * 100, //if currency is in INR, amount is paise
             currency: "INR",
             receipt: "reciept#1",
             notes: {
-                firstname: "",
-                lastname: "",
-                membershipType: "silver"
+                firstname: firstName,
+                lastname: lastName,
+                membershipType: membershipType
             }
         })
         //save in db
