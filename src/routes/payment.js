@@ -32,7 +32,7 @@ paymentRouter.post("/payment/create", userAuth, async (req, res) => {
         })
         const savedPayment = await payment.save()
         //return order
-        res.json({ ...savedPayment })
+        res.json({ ...savedPayment.toJSON() })
 
     } catch (error) {
         return res.status(500).json({ msg: error.message })

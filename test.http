@@ -119,7 +119,7 @@ POST {{baseUrl}}/login
 Content-Type: application/json
 
 {
-    "emailId": "elonmusk@gmail.com",
+    "emailId": "bbsskrishna@gmail.com",
     "password": "Abcd@1234!!!"
 }
 
