@@ -9,6 +9,7 @@ require("dotenv").config()
 
 const express = require("express")
 const cors = require("cors")
+const http = require("http");
 
 const app = new express()
 
@@ -46,7 +47,8 @@ const authRouter = require("./routes/auth")
 const profileRouter = require("./routes/profile")
 const requestRouter = require("./routes/request")
 const userRouter = require("./routes/user")
-const paymentRouter= require("./routes/payment")
+const paymentRouter = require("./routes/payment");
+const initializeSocket = require("./utils/socket");
 
 
 //mount the routers so their routes start working (order matters, they are checked top to bottom)
@@ -58,13 +60,15 @@ app.use("/", userRouter)
 app.use("/", paymentRouter)
 
 
-
+//create socket
+const server = http.createServer(app);
+initializeSocket(server)
 
 connectDB().then(() => {
     console.log("connection established")
     //listen on the port from .env (PORT), fall back to 3000
     const PORT = process.env.PORT || 3000
-    app.listen(PORT, () =>
+    server.listen(PORT, () =>   // IMPORTANT: instead of app placed server for websocket
         console.log("success on port " + PORT),
         console.log("http://localhost:" + PORT + "/")
     )
