@@ -57,3 +57,19 @@
 # real time chatuisng websocket
 - using library socket.io
 
+# BUG: SOCKET "sendMessage" HAS NO AUTHENTICATION
+# BUG: LOGGED IN USER IS NOT THE userId SENT BY THE CLIENT
+
+```diff
+- BUG 1: socket.on("sendMessage") did NOT check that the user is authenticated (logged in).
+-   anyone could connect to the socket without the login cookie / token and send messages.
+- BUG 2: the logged in user was NOT used, the userId (and names) sent by the client were trusted.
+-   a client could send any userId and send messages as another user.
+- ALSO: messages must only be allowed between CONNECTIONS (accepted connection requests).
+-
+- fix (src/utils/socket.js):
+-   - io.use(...) reads the token cookie, verifies the jwt and sets socket.user (same job as userAuth)
+-   - joinChat / sendMessage use socket.user (id, firstName, lastName), not what the client sends
+-   - areUsersConnected(...) checks an "accepted" connection request before join / send
+```
+
