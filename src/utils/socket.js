@@ -8,8 +8,10 @@ const initializeSocket = (server) => {
     })
     io.on("connection", (socket) => {
         //handle events
-        socket.on("joinChat", () => {
-
+        socket.on("joinChat", ({ userId, targetUserId }) => {
+            const roomId = [userId, targetUserId].join("-");
+            console.log(roomId)
+            socket.join(roomId)
         });
         socket.on("sendMessage", () => {
 
