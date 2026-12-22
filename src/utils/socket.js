@@ -16,7 +16,7 @@ const initializeSocket = (server) => {
         socket.on("sendMessage", ({firstName, userId, targetUserId, text}) => {
             //this message should be sent to receiver immediatley
             const roomId= [userId, targetUserId].sort().join("-")
-            io.to(roomId).emit("messageReceived", {firstName, text})
+            io.to(roomId).emit("messageReceived", {firstName, userId, text})
         });
         socket.on("disconnect", () => {
 
