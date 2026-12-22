@@ -54,3 +54,6 @@
 - setup razorpAY WEBHOOK ON YOUR LIVE API
 - live test for event webhhoo cant be done and only be called through groq api testing
 
+# real time chatuisng websocket
+- using library socket.io
+
