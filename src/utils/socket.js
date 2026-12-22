@@ -13,10 +13,10 @@ const initializeSocket = (server) => {
             console.log(roomId)
             socket.join(roomId)
         });
-        socket.on("sendMessage", ({firstName, userId, targetUserId, newMessage}) => {
+        socket.on("sendMessage", ({firstName, userId, targetUserId, text}) => {
             //this message should be sent to receiver immediatley
             const roomId= [userId, targetUserId].sort().join("-")
-            io.to(roomId).emit("messageReceived", {firstName, newMessage})
+            io.to(roomId).emit("messageReceived", {firstName, text})
         });
         socket.on("disconnect", () => {
 
