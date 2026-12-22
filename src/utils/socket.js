@@ -25,7 +25,7 @@ const initializeSocket = (server) => {
             console.log(roomId)
             socket.join(roomId)
         });
-        socket.on("sendMessage", async ({firstName, userId, targetUserId, text}) => {
+        socket.on("sendMessage", async ({firstName, lastName, userId, targetUserId, text}) => {
             //this message should be sent to receiver immediatley
             const roomId = getSecretRoomId(userId, targetUserId);
             try {
@@ -44,7 +44,7 @@ const initializeSocket = (server) => {
                 chat.messages.push({ senderId: userId, text })
                 await chat.save()
 
-                io.to(roomId).emit("messageReceived", {firstName, userId, text})
+                io.to(roomId).emit("messageReceived", {firstName, lastName, userId, text})
             } catch (error) {
                 console.log("sendMessage failed: " + error.message)
             }
