@@ -193,6 +193,12 @@ Content-Type: application/json
 # Returns { "isPremium": true } once the razorpay webhook marked the user as premium, else false.
 POST {{baseUrl}}/premium/verify
 
+### Get chat messages  (GET /chat/:targetUserId)
+# Needs the login cookie, so send "login" first.
+# targetUserId: replace with the _id of the user you chat with.
+# Returns the saved chat (messages with sender names), or { "messages": [] } if you never chatted.
+GET {{baseUrl}}/chat/PUT_TARGET_USER_ID_HERE
+
 ### Logout  (POST /logout)
 POST {{baseUrl}}/logout
 
